@@ -15,6 +15,9 @@
  * @property {string} id
  * @property {string} name
  * @property {PlaceCategory} category
+ * @property {string} [area] Area or street label. Defaults to Zamboanga City.
+ * @property {string[]} [aliases] Additional terms used by destination search.
+ * @property {[number, number]} [point] Normalized coordinates for the schematic only.
  * @property {boolean} popular
  * @property {Evidence} evidence
  */
@@ -47,6 +50,8 @@
 /**
  * @typedef {object} Phrase
  * @property {string} id
+ * @property {"basics" | "boarding" | "fares" | "getting-off"} [category]
+ * @property {string | null} [sourceUrl]
  * @property {{ en: string, fil: string, cbk: string }} translations
  */
 

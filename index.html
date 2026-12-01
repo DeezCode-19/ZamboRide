@@ -3,50 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ZamboRide is a public transportation assistant for Zamboanga City.">
-  <title>ZamboRide</title>
+  <meta name="theme-color" content="#f7f9fc">
+  <meta name="description" content="Plan trips, compare sample fares, and find your way around Zamboanga City.">
+  <title>ZamboRide · Zamboanga City commute planner</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/features.css">
   <script type="module" src="./js/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <div class="page-container">
-      <h1>ZamboRide</h1>
-      <nav aria-label="Main navigation">
-        <ul>
-          <li><a href="#route-finder">Route Finder</a></li>
-          <li><a href="#fare-calculator">Fare Calculator</a></li>
-          <li><a href="#destinations">Popular Destinations</a></li>
-          <li><a href="#phrase-guide">Chavacano Phrase Guide</a></li>
-        </ul>
-      </nav>
+  <aside class="sidebar" aria-label="ZamboRide">
+    <a class="brand" href="#route-finder" aria-label="ZamboRide, Plan a trip">
+      <span class="brand-mark" data-icon="bus-front"></span>
+      <span>ZamboRide <small>ZAMBOANGA CITY</small></span>
+    </a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#route-finder" data-nav><span data-icon="route"></span><span>Plan a trip</span></a>
+      <a href="#fare-calculator" data-nav><span data-icon="calculator"></span><span>Fares</span></a>
+      <a href="#destinations" data-nav><span data-icon="map-pin"></span><span class="nav-wide">Destinations</span><span class="nav-compact">Places</span></a>
+      <a href="#phrase-guide" data-nav><span data-icon="languages"></span><span>Phrases</span></a>
+      <a href="#saved-routes" data-nav><span data-icon="bookmark"></span><span>Saved</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="sidebar-info" data-icon="info"></span>
+      <div><strong>About trip data</strong><p>Check route and fare labels.</p>
+        <button class="text-button" type="button" data-about>View data sources</button>
+      </div>
     </div>
-  </header>
+  </aside>
 
-  <main id="main-content" class="page-container">
-    <p class="data-notice">This buildathon scaffold includes fictional transport data for development.</p>
-    <noscript><p>Turn on JavaScript to load the feature panels.</p></noscript>
+  <div class="workspace">
+    <header class="topbar">
+      <a class="brand mobile-brand" href="#route-finder" aria-label="ZamboRide, Plan a trip">
+        <span class="brand-mark" data-icon="bus-front"></span><span>ZamboRide</span>
+      </a>
+      <span id="current-view" class="topbar-view">Trip planner</span>
+      <div class="topbar-meta">
+        <span class="city-label"><span data-icon="map-pin"></span> Zamboanga City<span class="city-country">, PH</span></span>
+        <button class="icon-button mobile-about" type="button" data-about aria-label="About trip data" data-icon="info"></button>
+      </div>
+    </header>
 
-    <section id="route-finder" class="feature-panel" aria-labelledby="route-finder-title">
-      <h2 id="route-finder-title">Route Finder</h2>
-      <div id="route-finder-root"></div>
-    </section>
+    <main id="main-content" class="main-content" tabindex="-1">
+      <noscript><p class="notice">Enable JavaScript to plan a trip, estimate fares, and use the directory.</p></noscript>
+      <section id="route-finder" class="page" aria-labelledby="route-finder-title">
+        <header class="page-heading">
+          <h1 id="route-finder-title" tabindex="-1">Where are you headed?</h1>
+          <p>Find a ride, check your fare, and get around Zamboanga City.</p>
+        </header>
+        <div id="route-finder-root"></div>
+      </section>
 
-    <section id="fare-calculator" class="feature-panel" aria-labelledby="fare-calculator-title">
-      <h2 id="fare-calculator-title">Fare Calculator</h2>
-      <div id="fare-calculator-root"></div>
-    </section>
+      <section id="fare-calculator" class="page" aria-labelledby="fare-calculator-title" hidden>
+        <header class="page-heading">
+          <h1 id="fare-calculator-title" tabindex="-1">Fare calculator</h1>
+          <p>Estimate the cost of a trip for a regular or student passenger.</p>
+        </header>
+        <div id="fare-calculator-root"></div>
+      </section>
 
-    <section id="destinations" class="feature-panel" aria-labelledby="destinations-title">
-      <h2 id="destinations-title">Popular Destinations</h2>
-      <div id="destinations-root"></div>
-    </section>
+      <section id="destinations" class="page" aria-labelledby="destinations-title" hidden>
+        <header class="page-heading">
+          <h1 id="destinations-title" tabindex="-1">Destinations</h1>
+          <p>Find a landmark, school, market, mall, or transport terminal.</p>
+        </header>
+        <div id="destinations-root"></div>
+      </section>
 
-    <section id="phrase-guide" class="feature-panel" aria-labelledby="phrase-guide-title">
-      <h2 id="phrase-guide-title">Chavacano Phrase Guide</h2>
-      <div id="phrase-guide-root"></div>
-    </section>
-  </main>
+      <section id="phrase-guide" class="page" aria-labelledby="phrase-guide-title" hidden>
+        <header class="page-heading">
+          <h1 id="phrase-guide-title" tabindex="-1">Chavacano phrase guide</h1>
+          <p>Find the words to ask for directions, check a fare, or tell the driver where to stop.</p>
+        </header>
+        <div id="phrase-guide-root"></div>
+      </section>
+
+      <section id="saved-routes" class="page" aria-labelledby="saved-routes-title" hidden>
+        <header class="page-heading">
+          <h1 id="saved-routes-title" tabindex="-1">Saved routes</h1>
+          <p>Keep the trips you take most often. Saved routes stay in this browser.</p>
+        </header>
+        <div id="saved-routes-root"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="data-dialog" class="data-dialog" aria-labelledby="data-dialog-title">
+    <div class="dialog-heading">
+      <h2 id="data-dialog-title">About trip data</h2>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="Close" data-icon="x"></button></form>
+    </div>
+    <p>Trip recommendations use curated segments. Journeys marked Demonstration data contain example boarding points, travel times, or fares. Confirm the actual route and fare before boarding.</p>
+    <p>Destination entries link to the institution, city, or agency that identifies the landmark. The route diagram is illustrative and its distances are schematic.</p>
+    <div class="resource-links">
+      <a href="https://zamboangacity.gov.ph/" target="_blank" rel="noopener noreferrer">City Government of Zamboanga <span data-icon="external-link"></span></a>
+      <a href="https://ltfrb.gov.ph/" target="_blank" rel="noopener noreferrer">Land Transportation Franchising and Regulatory Board <span data-icon="external-link"></span></a>
+    </div>
+  </dialog>
+
+  <div id="app-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="app-toast" class="toast" hidden></div>
 </body>
 </html>

@@ -1,23 +1,23 @@
-# ZamboRide development prompts
+# ZamboRide maintenance handoff
 
-Use the prompt for your assigned branch. Start from the scaffold on `main`. The GDG Zamboanga Buildathon deadline is **2:00 PM Philippine time on December 1, 2026**. Aim for a reviewable PR by **1:30 PM**.
+Develop from the latest `main` and follow the [file ownership and Git workflow](../CONTRIBUTING.md).
 
-## Member 1 · Homepage, integration, and deployment
+## Member 1 · Integration and deployment
 
-Work on `feature/project-structure`. Own `index.html`, `js/app.js`, `js/shared/`, root configuration, and the shared project documentation. Build a compact public homepage that introduces ZamboRide and lets commuters reach the four sections quickly. Keep the existing section IDs and mount targets stable. Integrate feature branches through their existing named exports and keep data failures isolated to affected sections. Publish the scaffold baseline and shared branches to GitHub, coordinate reviews, and deploy merged `main` to Vercel. For acceptance, open the production domain in a private browser window, verify all four panels and data requests, and share the public URL.
+Use `feature/project-structure`. Own the shell, data loading, shared contracts, and release documentation. Preserve deep links, accessible view changes, and isolated retry states. Publish reviewed changes to GitHub and verify the public Vercel production domain in a private window.
 
-## Member 2 · Mobile-first UI
+## Member 2 · Design and responsiveness
 
-Work on `feature/ui-design`. Own `css/`. Style the shell, navigation, feature panels, forms, and results with readable typography, consistent spacing, and clear status labels. Make the layout work at a 320 px viewport, with wrapping navigation, comfortable touch targets, visible keyboard focus, and clear contrast. Keep animation minimal and respect reduced-motion preferences where animation is used. Use the scaffold to design independently and coordinate any markup changes with its owner. For acceptance, attach narrow and wide viewport screenshots and check that the interface has no horizontal scrolling.
+Use `feature/ui-design`. Own the responsive styles, icons, typography, and shared presentation helpers. Check the dashboard, trip form, and filter controls at narrow, tablet, and desktop widths. Preserve contrast, visible focus, comfortable touch targets, and reduced-motion support.
 
-## Member 3 · Route finder and fare calculator
+## Member 3 · Journey planning, fares, and saved routes
 
-Work on `feature/route-finder`. Own `js/features/route-finder.js` and `js/features/fare-calculator.js`. Implement the exported interfaces in the shared data contract. Use the fictional campus-to-market trip to develop without waiting for the data branch. Offer origin and destination selectors, show curated route options and ordered legs, and display duration ranges and fare estimates when the data supports them. Handle the reverse or unsupported trip, identical selections, empty data, unknown values, and student fares with the documented regular-fare fallback. Show **Demonstration data** or verified-fare evidence as applicable. For acceptance, select the fictional trip, try an unsupported pair, compare both fare types, and check a trip with an unavailable fare.
+Use `feature/route-finder`. Own ranking, map rendering, fare rules, journey details, recent searches, and saved routes. Check direct, transfer, reversed, and unsupported trips. Test missing times and prices, student fallback, and persistence across reloads. Coordinate new travel modes or pricing assumptions with Member 4.
 
-## Member 4 · Transport data and popular destinations
+## Member 4 · Places and transportation data
 
-Work on `feature/transport-data`. Own `data/places.json`, `data/routes.json`, and `js/features/destinations.js`. Follow the shared data contract. Prioritize a small set of useful destinations across schools and universities, malls, markets, tourist spots, and terminals as evidence permits. Add a few curated directional trips with boarding, transfer, and drop-off steps where you can substantiate them. Use an applicable official source for verified fare amounts and discount claims. Mark unverified information as **Demonstration data** and record missing values as `null`. Render only `popular: true` destinations in the directory and handle an empty collection. For acceptance, confirm the JSON parses, all route references resolve, and the visible provenance labels match their records.
+Use `feature/transport-data`. Own the directory and transport JSON. Find local sources for a few useful corridors and verify directions, times, and fares independently. Preserve existing place IDs, confirm every route reference resolves, and keep demo labels visible until there is evidence for the exact claim.
 
-## Member 5 · Chavacano, accessibility, and testing
+## Member 5 · Chavacano and accessibility
 
-Work on `feature/phrase-guide`. Own `data/phrases.json`, `js/features/phrase-guide.js`, and `docs/smoke-test.md`. Add a short phrase list for asking about routes, boarding, fares, and where to get off. Store English, Filipino, and Chavacano in the shared translation fields and ask a local speaker to review the Chavacano. Render the three languages with visible labels and appropriate language attributes. Check keyboard navigation, focus, form labels, result announcements, and narrow layouts. Record smoke tests for an example trip, no route, regular and student estimates, data labels, failed or empty data, and public access. Coordinate cross-file accessibility fixes with the file owners. For acceptance, show the three-language guide and hand Member 1 the completed smoke test results or any blocking findings.
+Use `feature/phrase-guide`. Own the phrase module, JSON, and release smoke checklist. Review Chavacano with a local speaker. Check searches in all three languages, copy feedback, focus order, keyboard operation, mobile overflow, and data failures. Give blockers to the applicable file owner.

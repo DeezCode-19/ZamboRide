@@ -2,32 +2,186 @@
   "schemaVersion": 1,
   "routes": [
     {
-      "id": "demo-campus-to-market",
-      "originId": "demo-campus",
-      "destinationId": "demo-market",
-      "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null },
-      "legs": [
-        {
-          "fromId": "demo-campus",
-          "toId": "demo-market",
-          "mode": "jeepney",
-          "instructions": [
-            "Example: Board at the fictional Demo Campus stop.",
-            "Example: Get off at the fictional Demo Market stop."
-          ],
-          "durationMinutes": { "min": 12, "max": 18 },
-          "fare": {
-            "regular": {
-              "amountCentavos": 1800,
-              "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
-            },
-            "student": {
-              "amountCentavos": 1400,
-              "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
-            }
-          }
-        }
-      ]
+      "id": "kcc-mall-to-public-market-jeepney",
+      "originId": "kcc-mall",
+      "destinationId": "public-market",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"kcc-mall","toId":"public-market","mode":"jeepney","instructions":["At KCC Mall de Zamboanga, ask a jeepney driver if they can drop you near Zamboanga City Public Market.","Confirm the fare before boarding. Ask the driver to let you off near Zamboanga City Public Market."],"durationMinutes":{"min":12,"max":18},"fare":{"regular":{"amountCentavos":1500,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1200,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "public-market-to-kcc-mall-jeepney",
+      "originId": "public-market",
+      "destinationId": "kcc-mall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"public-market","toId":"kcc-mall","mode":"jeepney","instructions":["At Zamboanga City Public Market, ask a jeepney driver if they can drop you near KCC Mall de Zamboanga.","Confirm the fare before boarding. Ask the driver to let you off near KCC Mall de Zamboanga."],"durationMinutes":{"min":12,"max":18},"fare":{"regular":{"amountCentavos":1500,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1200,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "public-market-to-fort-pilar-walk",
+      "originId": "public-market",
+      "destinationId": "fort-pilar",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"public-market","toId":"fort-pilar","mode":"walk","instructions":["From Zamboanga City Public Market, follow public sidewalks toward Fort Pilar.","Use marked crossings where available and look for the entrance at Fort Pilar."],"durationMinutes":{"min":8,"max":11},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "fort-pilar-to-public-market-walk",
+      "originId": "fort-pilar",
+      "destinationId": "public-market",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"fort-pilar","toId":"public-market","mode":"walk","instructions":["From Fort Pilar, follow public sidewalks toward Zamboanga City Public Market.","Use marked crossings where available and look for the entrance at Zamboanga City Public Market."],"durationMinutes":{"min":8,"max":11},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "kcc-mall-to-fort-pilar-tricycle",
+      "originId": "kcc-mall",
+      "destinationId": "fort-pilar",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"kcc-mall","toId":"fort-pilar","mode":"tricycle","instructions":["At KCC Mall de Zamboanga, ask a tricycle driver if they can drop you near Fort Pilar.","Confirm the fare before boarding. Ask the driver to let you off near Fort Pilar."],"durationMinutes":{"min":26,"max":32},"fare":{"regular":{"amountCentavos":7500,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":null}}]
+    },
+    {
+      "id": "fort-pilar-to-kcc-mall-tricycle",
+      "originId": "fort-pilar",
+      "destinationId": "kcc-mall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"fort-pilar","toId":"kcc-mall","mode":"tricycle","instructions":["At Fort Pilar, ask a tricycle driver if they can drop you near KCC Mall de Zamboanga.","Confirm the fare before boarding. Ask the driver to let you off near KCC Mall de Zamboanga."],"durationMinutes":{"min":26,"max":32},"fare":{"regular":{"amountCentavos":7500,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":null}}]
+    },
+    {
+      "id": "public-market-to-city-hall-walk",
+      "originId": "public-market",
+      "destinationId": "city-hall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"public-market","toId":"city-hall","mode":"walk","instructions":["From Zamboanga City Public Market, follow public sidewalks toward Zamboanga City Hall.","Use marked crossings where available and look for the entrance at Zamboanga City Hall."],"durationMinutes":{"min":6,"max":9},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "city-hall-to-public-market-walk",
+      "originId": "city-hall",
+      "destinationId": "public-market",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"city-hall","toId":"public-market","mode":"walk","instructions":["From Zamboanga City Hall, follow public sidewalks toward Zamboanga City Public Market.","Use marked crossings where available and look for the entrance at Zamboanga City Public Market."],"durationMinutes":{"min":6,"max":9},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "fort-pilar-to-paseo-del-mar-walk",
+      "originId": "fort-pilar",
+      "destinationId": "paseo-del-mar",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"fort-pilar","toId":"paseo-del-mar","mode":"walk","instructions":["From Fort Pilar, follow public sidewalks toward Paseo del Mar.","Use marked crossings where available and look for the entrance at Paseo del Mar."],"durationMinutes":{"min":4,"max":7},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "paseo-del-mar-to-fort-pilar-walk",
+      "originId": "paseo-del-mar",
+      "destinationId": "fort-pilar",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"paseo-del-mar","toId":"fort-pilar","mode":"walk","instructions":["From Paseo del Mar, follow public sidewalks toward Fort Pilar.","Use marked crossings where available and look for the entrance at Fort Pilar."],"durationMinutes":{"min":4,"max":7},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "city-hall-to-paseo-del-mar-walk",
+      "originId": "city-hall",
+      "destinationId": "paseo-del-mar",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"city-hall","toId":"paseo-del-mar","mode":"walk","instructions":["From Zamboanga City Hall, follow public sidewalks toward Paseo del Mar.","Use marked crossings where available and look for the entrance at Paseo del Mar."],"durationMinutes":{"min":9,"max":13},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "paseo-del-mar-to-city-hall-walk",
+      "originId": "paseo-del-mar",
+      "destinationId": "city-hall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"paseo-del-mar","toId":"city-hall","mode":"walk","instructions":["From Paseo del Mar, follow public sidewalks toward Zamboanga City Hall.","Use marked crossings where available and look for the entrance at Zamboanga City Hall."],"durationMinutes":{"min":9,"max":13},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "city-hall-to-adzu-walk",
+      "originId": "city-hall",
+      "destinationId": "adzu",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"city-hall","toId":"adzu","mode":"walk","instructions":["From Zamboanga City Hall, follow public sidewalks toward Ateneo de Zamboanga University.","Use marked crossings where available and look for the entrance at Ateneo de Zamboanga University."],"durationMinutes":{"min":10,"max":14},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "adzu-to-city-hall-walk",
+      "originId": "adzu",
+      "destinationId": "city-hall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"adzu","toId":"city-hall","mode":"walk","instructions":["From Ateneo de Zamboanga University, follow public sidewalks toward Zamboanga City Hall.","Use marked crossings where available and look for the entrance at Zamboanga City Hall."],"durationMinutes":{"min":10,"max":14},"fare":{"regular":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":0,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "public-market-to-adzu-jeepney",
+      "originId": "public-market",
+      "destinationId": "adzu",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"public-market","toId":"adzu","mode":"jeepney","instructions":["At Zamboanga City Public Market, ask a jeepney driver if they can drop you near Ateneo de Zamboanga University.","Confirm the fare before boarding. Ask the driver to let you off near Ateneo de Zamboanga University."],"durationMinutes":{"min":7,"max":12},"fare":{"regular":{"amountCentavos":1400,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1100,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "adzu-to-public-market-jeepney",
+      "originId": "adzu",
+      "destinationId": "public-market",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"adzu","toId":"public-market","mode":"jeepney","instructions":["At Ateneo de Zamboanga University, ask a jeepney driver if they can drop you near Zamboanga City Public Market.","Confirm the fare before boarding. Ask the driver to let you off near Zamboanga City Public Market."],"durationMinutes":{"min":7,"max":12},"fare":{"regular":{"amountCentavos":1400,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1100,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "wmsu-to-kcc-mall-jeepney",
+      "originId": "wmsu",
+      "destinationId": "kcc-mall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"wmsu","toId":"kcc-mall","mode":"jeepney","instructions":["At Western Mindanao State University, ask a jeepney driver if they can drop you near KCC Mall de Zamboanga.","Confirm the fare before boarding. Ask the driver to let you off near KCC Mall de Zamboanga."],"durationMinutes":{"min":8,"max":14},"fare":{"regular":{"amountCentavos":1600,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1300,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "kcc-mall-to-wmsu-jeepney",
+      "originId": "kcc-mall",
+      "destinationId": "wmsu",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"kcc-mall","toId":"wmsu","mode":"jeepney","instructions":["At KCC Mall de Zamboanga, ask a jeepney driver if they can drop you near Western Mindanao State University.","Confirm the fare before boarding. Ask the driver to let you off near Western Mindanao State University."],"durationMinutes":{"min":8,"max":14},"fare":{"regular":{"amountCentavos":1600,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1300,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "airport-to-kcc-mall-tricycle",
+      "originId": "airport",
+      "destinationId": "kcc-mall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"airport","toId":"kcc-mall","mode":"tricycle","instructions":["At Zamboanga International Airport, ask a tricycle driver if they can drop you near KCC Mall de Zamboanga.","Confirm the fare before boarding. Ask the driver to let you off near KCC Mall de Zamboanga."],"durationMinutes":{"min":8,"max":15},"fare":{"regular":{"amountCentavos":6500,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":null}}]
+    },
+    {
+      "id": "kcc-mall-to-airport-tricycle",
+      "originId": "kcc-mall",
+      "destinationId": "airport",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"kcc-mall","toId":"airport","mode":"tricycle","instructions":["At KCC Mall de Zamboanga, ask a tricycle driver if they can drop you near Zamboanga International Airport.","Confirm the fare before boarding. Ask the driver to let you off near Zamboanga International Airport."],"durationMinutes":{"min":8,"max":15},"fare":{"regular":{"amountCentavos":6500,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":null}}]
+    },
+    {
+      "id": "ibt-to-kcc-mall-jeepney",
+      "originId": "ibt",
+      "destinationId": "kcc-mall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"ibt","toId":"kcc-mall","mode":"jeepney","instructions":["At Integrated Bus Terminal, ask a jeepney driver if they can drop you near KCC Mall de Zamboanga.","Confirm the fare before boarding. Ask the driver to let you off near KCC Mall de Zamboanga."],"durationMinutes":{"min":12,"max":20},"fare":{"regular":{"amountCentavos":2000,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1600,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "kcc-mall-to-ibt-jeepney",
+      "originId": "kcc-mall",
+      "destinationId": "ibt",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"kcc-mall","toId":"ibt","mode":"jeepney","instructions":["At KCC Mall de Zamboanga, ask a jeepney driver if they can drop you near Integrated Bus Terminal.","Confirm the fare before boarding. Ask the driver to let you off near Integrated Bus Terminal."],"durationMinutes":{"min":12,"max":20},"fare":{"regular":{"amountCentavos":2000,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1600,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "ibt-to-public-market-jeepney",
+      "originId": "ibt",
+      "destinationId": "public-market",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"ibt","toId":"public-market","mode":"jeepney","instructions":["At Integrated Bus Terminal, ask a jeepney driver if they can drop you near Zamboanga City Public Market.","Confirm the fare before boarding. Ask the driver to let you off near Zamboanga City Public Market."],"durationMinutes":{"min":20,"max":30},"fare":{"regular":{"amountCentavos":2300,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1800,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "public-market-to-ibt-jeepney",
+      "originId": "public-market",
+      "destinationId": "ibt",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"public-market","toId":"ibt","mode":"jeepney","instructions":["At Zamboanga City Public Market, ask a jeepney driver if they can drop you near Integrated Bus Terminal.","Confirm the fare before boarding. Ask the driver to let you off near Integrated Bus Terminal."],"durationMinutes":{"min":20,"max":30},"fare":{"regular":{"amountCentavos":2300,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}},"student":{"amountCentavos":1800,"evidence":{"status":"demo","sourceUrl":null,"checkedOn":null}}}}]
+    },
+    {
+      "id": "pasonanca-park-to-kcc-mall-jeepney",
+      "originId": "pasonanca-park",
+      "destinationId": "kcc-mall",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"pasonanca-park","toId":"kcc-mall","mode":"jeepney","instructions":["At Pasonanca Park, ask a jeepney driver if they can drop you near KCC Mall de Zamboanga.","Confirm the fare before boarding. Ask the driver to let you off near KCC Mall de Zamboanga."],"durationMinutes":{"min":16,"max":23},"fare":{"regular":null,"student":null}}]
+    },
+    {
+      "id": "kcc-mall-to-pasonanca-park-jeepney",
+      "originId": "kcc-mall",
+      "destinationId": "pasonanca-park",
+      "evidence": {"status":"demo","sourceUrl":null,"checkedOn":null},
+      "legs": [{"fromId":"kcc-mall","toId":"pasonanca-park","mode":"jeepney","instructions":["At KCC Mall de Zamboanga, ask a jeepney driver if they can drop you near Pasonanca Park.","Confirm the fare before boarding. Ask the driver to let you off near Pasonanca Park."],"durationMinutes":{"min":16,"max":23},"fare":{"regular":null,"student":null}}]
     }
   ]
 }

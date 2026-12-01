@@ -1,4 +1,85 @@
 {
   "schemaVersion": 1,
-  "phrases": []
+  "phrases": [
+    {
+      "id": "how-to-get",
+      "category": "boarding",
+      "translations": {
+        "en": "How do I get to [place]?",
+        "fil": "Paano ako makakapunta sa [lugar]?",
+        "cbk": "Paquilaya yo puede llega na [lugar]?"
+      },
+      "sourceUrl": "https://7641islands.ph/explore/useful-phrases-in-chavacano-for-traveling/"
+    },
+    {
+      "id": "where-is",
+      "category": "boarding",
+      "translations": {
+        "en": "Where can I find [place]?",
+        "fil": "Saan ko mahahanap ang [lugar]?",
+        "cbk": "Onde puede incuntra [lugar]?"
+      },
+      "sourceUrl": "https://7641islands.ph/explore/useful-phrases-in-chavacano-for-traveling/"
+    },
+    {
+      "id": "fare-to",
+      "category": "fares",
+      "translations": {
+        "en": "How much is the fare to [place]?",
+        "fil": "Magkano ang pamasahe papuntang [lugar]?",
+        "cbk": "Cuanto el pasaje para na [lugar]?"
+      },
+      "sourceUrl": "https://7641islands.ph/explore/useful-phrases-in-chavacano-for-traveling/"
+    },
+    {
+      "id": "fare-please",
+      "category": "fares",
+      "translations": {
+        "en": "Here is my fare.",
+        "fil": "Heto po ang bayad ko.",
+        "cbk": "Aqui el de mio pasaje."
+      },
+      "sourceUrl": null
+    },
+    {
+      "id": "stop-here",
+      "category": "getting-off",
+      "translations": {
+        "en": "Please stop here.",
+        "fil": "Para po dito.",
+        "cbk": "Favor, para aqui."
+      },
+      "sourceUrl": null
+    },
+    {
+      "id": "getting-off",
+      "category": "getting-off",
+      "translations": {
+        "en": "I’ll get off here.",
+        "fil": "Dito po ako bababa.",
+        "cbk": "Aqui lang yo baja."
+      },
+      "sourceUrl": null
+    },
+    {
+      "id": "good-morning",
+      "category": "basics",
+      "translations": {
+        "en": "Good morning.",
+        "fil": "Magandang umaga.",
+        "cbk": "Buenas dias."
+      },
+      "sourceUrl": null
+    },
+    {
+      "id": "thank-you",
+      "category": "basics",
+      "translations": {
+        "en": "Thank you very much.",
+        "fil": "Maraming salamat po.",
+        "cbk": "Muchas gracias."
+      },
+      "sourceUrl": null
+    }
+  ]
 }

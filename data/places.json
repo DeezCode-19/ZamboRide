@@ -2,18 +2,226 @@
   "schemaVersion": 1,
   "places": [
     {
-      "id": "demo-campus",
-      "name": "Demo Campus (fictional)",
-      "category": "school",
-      "popular": false,
-      "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
+      "id": "fort-pilar",
+      "name": "Fort Pilar",
+      "category": "tourist",
+      "area": "N.S. Valderrosa Street",
+      "aliases": [
+        "pilar",
+        "shrine"
+      ],
+      "point": [
+        0.8,
+        0.75
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://destinozamboanga.com/wp-content/uploads/2024/05/Mucho-Vistas.pdf#page=1",
+        "checkedOn": "2026-12-01"
+      }
     },
     {
-      "id": "demo-market",
-      "name": "Demo Market (fictional)",
+      "id": "kcc-mall",
+      "name": "KCC Mall de Zamboanga",
+      "category": "mall",
+      "area": "Zamboanga City",
+      "aliases": [
+        "kcc",
+        "shopping"
+      ],
+      "point": [
+        0.28,
+        0.42
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://kccmalls.com/?direct=true",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "ibt",
+      "name": "Integrated Bus Terminal",
+      "category": "terminal",
+      "area": "Divisoria",
+      "aliases": [
+        "ibt",
+        "bus station"
+      ],
+      "point": [
+        0.84,
+        0.17
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://zamboangacity.gov.ph/regulatory/",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "airport",
+      "name": "Zamboanga International Airport",
+      "category": "terminal",
+      "area": "Zamboanga City",
+      "aliases": [
+        "airport",
+        "zia"
+      ],
+      "point": [
+        0.15,
+        0.28
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://zamboangacity.gov.ph/wp-content/uploads/2026/04/Volume-I.-2016-2025-CLUP-Zamboanga-City.pdf#page=66",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "city-hall",
+      "name": "Zamboanga City Hall",
+      "category": "tourist",
+      "area": "Zone IV",
+      "aliases": [
+        "city hall",
+        "municipal"
+      ],
+      "point": [
+        0.66,
+        0.7
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://destinozamboanga.com/wp-content/uploads/2024/05/Mucho-Vistas.pdf#page=1",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "public-market",
+      "name": "Zamboanga City Public Market",
       "category": "market",
-      "popular": false,
-      "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
+      "area": "Magay Street, Zone IV",
+      "aliases": [
+        "magay",
+        "market",
+        "zcpm"
+      ],
+      "point": [
+        0.54,
+        0.57
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://zcwd.gov.ph/wp-content/uploads/2024/09/2_Approved_Performance-Specifications-and-Parameters-for-SSTP_2023.pdf#page=2",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "adzu",
+      "name": "Ateneo de Zamboanga University",
+      "category": "school",
+      "area": "Salvador Campus, La Purisima",
+      "aliases": [
+        "ateneo",
+        "adzu"
+      ],
+      "point": [
+        0.6,
+        0.44
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://adzu.edu.ph/about-us/telephone-directory/",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "wmsu",
+      "name": "Western Mindanao State University",
+      "category": "school",
+      "area": "Normal Road, Baliwasan",
+      "aliases": [
+        "wmsu",
+        "western mindanao"
+      ],
+      "point": [
+        0.17,
+        0.53
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://heida.ched.gov.ph/hei-directory/9?page=9",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "paseo-del-mar",
+      "name": "Paseo del Mar",
+      "category": "tourist",
+      "area": "Zone IV waterfront",
+      "aliases": [
+        "paseo",
+        "promenade"
+      ],
+      "point": [
+        0.88,
+        0.7
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://destinozamboanga.com/wp-content/uploads/2024/05/Mucho-Vistas.pdf#page=4",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "pasonanca-park",
+      "name": "Pasonanca Park",
+      "category": "tourist",
+      "area": "Pasonanca",
+      "aliases": [
+        "park",
+        "treehouse"
+      ],
+      "point": [
+        0.48,
+        0.18
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://destinozamboanga.com/wp-content/uploads/2024/05/Mucho-Vistas.pdf#page=2",
+        "checkedOn": "2026-12-01"
+      }
+    },
+    {
+      "id": "yakan-village",
+      "name": "Yakan Weaving Village",
+      "category": "tourist",
+      "area": "Upper Calarian",
+      "aliases": [
+        "calarian",
+        "weaving",
+        "yakan"
+      ],
+      "point": [
+        0.1,
+        0.17
+      ],
+      "popular": true,
+      "evidence": {
+        "status": "verified",
+        "sourceUrl": "https://destinozamboanga.com/wp-content/uploads/2024/05/Mucho-Vistas.pdf#page=4",
+        "checkedOn": "2026-12-01"
+      }
     }
   ]
 }

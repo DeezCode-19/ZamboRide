@@ -1,45 +1,44 @@
-# ZamboRide shared contract
+# ZamboRide data contract
 
-The source of truth for record and function types is `js/shared/contracts.js` and the JSDoc on feature exports. This document defines the rules shared by all five branches.
+Type definitions are in `js/shared/contracts.js`. Each JSON file contains `"schemaVersion": 1` and the named collection. Empty arrays are valid. Use unique lowercase IDs separated by hyphens. IDs are persisted in saved and recent trips, so keep existing IDs stable.
 
-## Datasets
-
-Each JSON file is an object with `"schemaVersion": 1` and its named collection. Empty collections are valid. Keep field names and enum values exact.
-
-| File | Collection | Record |
+| File | Collection | Fields |
 | --- | --- | --- |
-| `data/places.json` | `places` | `id`, `name`, `category`, `popular`, `evidence` |
-| `data/routes.json` | `routes` | `id`, `originId`, `destinationId`, `evidence`, `legs` |
-| `data/phrases.json` | `phrases` | `id`, `translations` with `en`, `fil`, `cbk` |
+| `data/places.json` | `places` | `id`, `name`, `category`, `popular`, `evidence`, optional `area`, `aliases`, and `point` |
+| `data/routes.json` | `routes` | `id`, `originId`, `destinationId`, `evidence`, and ordered `legs` |
+| `data/phrases.json` | `phrases` | `id`, `translations` with `en`, `fil`, and `cbk`, optional `category` and `sourceUrl` |
 
-- Use unique, stable lowercase IDs with hyphens within each collection. Place categories are `school`, `mall`, `market`, `tourist`, and `terminal`. Use `popular: true` for entries that belong in Popular Destinations. The placeholder places use `popular: false`.
-- Routes are curated and directional. Include one or more ordered legs. The first `fromId` matches `originId`, the final `toId` matches `destinationId`, and consecutive legs meet at the same place ID. Every endpoint must exist in `places`. Add a separate route record when return directions are known.
-- A leg includes `fromId`, `toId`, `mode`, `instructions`, `durationMinutes`, and `fare`. Modes are `jeepney`, `tricycle`, `bus`, and `walk`. Instructions are a nonempty, ordered list of plain-text boarding, transfer, or drop-off steps.
-- Use `{ "min": 12, "max": 18 }` for a time range in whole minutes and `null` for unknown duration. Both endpoints are nonnegative, and `min` is at most `max`. Sum corresponding bounds only when every leg has a duration.
-- A fare has `regular` and `student` prices. Each price is either `{ "amountCentavos": 1800, "evidence": { ... } }` or `null`. Use nonnegative integers in Philippine centavos, so `1800` displays as **₱18.00**. Use an explicit zero regular fare for a known free leg. Use `null` for an unknown price or discount.
-- Use plain text for phrase translations and mark the rendered language of each translation. English uses `en`, Filipino `fil`, and Chavacano `cbk`. Ask a local speaker to review the Chavacano. [IANA language subtag registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry)
+## Places, segments, and phrases
 
-## Data evidence and UI labels
+- Place categories are `school`, `mall`, `market`, `tourist`, and `terminal`. Only `popular: true` places appear in the directory. All places appear in the trip selectors. `area` defaults to “Zamboanga City.” Use `aliases` for terms such as “WMSU” and “Magay.”
+- `point` is an optional pair of normalized drawing coordinates from 0 to 1. Update it with the route diagram in mind. It represents an illustrative location. An itinerary with a missing point still displays its steps and fare.
+- A route record is a directed segment. The first leg starts at `originId`, the last leg ends at `destinationId`, and adjacent legs share an endpoint. All endpoints must appear in `places`. Supply a separate segment for the reverse direction or boarding at an intermediate stop when covered.
+- A leg contains `fromId`, `toId`, `mode`, ordered `instructions`, `durationMinutes`, and `fare`. Supported modes are `jeepney`, `tricycle`, `bus`, and `walk`. Use whole-minute ranges with `min` at most `max` or use `null` when time is unknown.
+- `fare.regular` and `fare.student` are independently a price or `null`. A price carries `amountCentavos` and `evidence`. Use integer PHP centavos. For example, `1500` displays as ₱15.00. Use zero for known free travel and `null` for an unknown amount.
+- Phrase categories are `basics`, `boarding`, `fares`, and `getting-off`. The default is `basics`. Use `sourceUrl` when quoting or adapting a reference. A local speaker can review phrasing and spellings before publication. [IANA language subtag registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry)
 
-Every place, route, and non-null price carries `evidence` with `status`, `sourceUrl`, and `checkedOn`. An unverified or fictional record uses `"status": "demo"` and nullable source/date. Show **Demonstration data** alongside the relevant destination, journey, time, or price. Fictional records should also have clearly fictional names.
+## Evidence
 
-Use `"status": "verified"` only after checking a source that supports the exact claim. Store an HTTPS source URL and a calendar date in `YYYY-MM-DD`. Use an official, applicable source for any claimed authorized fare or discount. Route evidence covers instructions and any time range. Time ranges remain estimates even when backed by a source. Evidence on a regular price applies only to that price. For routes that refer to any demonstration place, keep the route marked `demo`.
+Place, segment, and price records carry `evidence` with `status`, `sourceUrl`, and `checkedOn`.
 
-A complete fare estimate is `demo` when the route or any selected price is `demo`. Label the total **Demonstration data** in that case. A complete estimate is `verified` when the route and all selected prices are verified. Show it as an estimate based on verified fares, along with applicable source details. An incomplete total has `status: null` and should display as unavailable.
+- Use `verified` only when an HTTPS source supports the precise claim and you have recorded the checked date in `YYYY-MM-DD` format. An applicable official fare schedule or order is required for claims about authorized fares or discounts.
+- Use `demo` for fictional or unverified information. Use a null source and date for purely illustrative data. Display **Demonstration data** beside the affected place, trip, or fare.
+- Segment evidence covers the instructions and time range. The recommendation uses demo status if any segment or place is demo. Even sourced durations are estimates.
+- Each passenger price has independent evidence. A full fare total is verified only if the route and all chosen prices are verified. For a student, use the regular price and record a fallback if the leg has no student price. If any required price is unknown, omit the total and show an explanation.
 
-## JavaScript entry points
+## Feature integration
 
-Each mount is called once after its data loads and receives its own DOM element. A mount may render and listen for events within its root. Keep the IDs and named exports stable. Use `textContent` for JSON-provided text.
+| File | Interface |
+| --- | --- |
+| `js/features/route-finder.js` | `mountRouteFinder(root, transport, actions)` and re-exported `findRoutes` |
+| `js/features/route-search.js` | `findRoutes(transport, originId, destinationId, preferredId?)`, `tripDuration(route)` |
+| `js/features/fare-calculator.js` | `mountFareCalculator(root, transport, actions)`, `estimateFare(route, riderType)` |
+| `js/features/destinations.js` | `mountDestinations(root, places, actions)` |
+| `js/features/phrase-guide.js` | `mountPhraseGuide(root, phrases, actions)` |
+| `js/features/saved-routes.js` | `mountSavedRoutes(root, transport, actions)` |
 
-| Module | Exports | Shell root |
-| --- | --- | --- |
-| `js/features/route-finder.js` | `mountRouteFinder(root, transport)`, `findRoutes(transport, originId, destinationId)` | `#route-finder-root` |
-| `js/features/fare-calculator.js` | `mountFareCalculator(root, transport)`, `estimateFare(route, riderType)` | `#fare-calculator-root` |
-| `js/features/destinations.js` | `mountDestinations(root, places)` | `#destinations-root` |
-| `js/features/phrase-guide.js` | `mountPhraseGuide(root, phrases)` | `#phrase-guide-root` |
+`transport` contains `places` and `routes`. The route search traverses up to three curated segments and four legs without repeating a stop, prefers complete times, and ranks the results by midpoint duration plus four minutes per leg change. The result duration excludes that ranking penalty and is null if any leg lacks time. The ranked results have a stable ID composed of their segment IDs. An optional preferred ID retains a saved itinerary within the displayed results if its segments are still available. The fare calculator accepts `regular` or `student` and returns `{ totalCentavos, status, regularFallbackLegs }`.
 
-- `transport` is `{ places, routes }`. `findRoutes` returns curated routes matching both selected IDs, or an empty array if the pair is missing, invalid, identical, or unsupported. Render the legs in their published order.
-- `estimateFare` takes one route and a rider type of `"regular"` or `"student"`. Use the requested price on each leg. If a student price is missing, use the known regular price and increment `regularFallbackLegs`. If a required price is unknown, return `totalCentavos: null` and `status: null`. Explain regular-fare fallback in the UI when it affects a student estimate.
-- The return shape of `estimateFare` is `{ totalCentavos, status, regularFallbackLegs }`. The route finder can import this function to display the regular total. The fare calculator can populate its route choices directly from `transport.routes` to keep the module dependency one-way.
-- `js/shared/data.js` loads the JSON collections and checks their envelope. The bootstrap supplies only the datasets each module needs. A rejected load shows an unavailable message in the affected panels. An empty collection is normal and each feature must handle it.
-- Keep semantic labels, headings, and native form controls. Announce dynamic results after explicit user actions with a status region. Feature styling belongs in the shared stylesheet, with feature-specific selectors scoped to each panel.
+Each mount receives its own element and the data it needs. `actions.openTrip({ originId, destinationId, routeId })` transfers a selection to the planner, and `actions.openFare(trip)` opens the calculator. `actions.announce(message)` and `actions.notify(message)` provide accessible status and visible feedback. The planner and fare calculator return `setTrip(trip)` controllers for the application shell. Use `textContent` or DOM text nodes for data strings.
+
+`js/shared/data.js` validates loaded JSON and provides a shared cache. Errors stay within the panels that use the failing dataset. `js/shared/preferences.js` stores a versioned list of the six most recent unique pairs and saved route IDs in localStorage. It applies updates from other tabs and uses in-memory storage when browser storage is unavailable.

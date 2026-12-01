@@ -1,22 +1,22 @@
 # Contributing to ZamboRide
 
-Start each feature from the scaffold on `main`. Keep commits and pull requests within the file ownership below. Merge through pull requests into `main`.
+Start from the latest `main` and use your assigned feature branch. Keep pull requests small and ask an owner before changing their files. Merge reviewed PRs into `main`.
 
 ## Branches and file ownership
 
 | Member | Branch | Owns |
 | --- | --- | --- |
-| 1 | `feature/project-structure` | `index.html`, `js/app.js`, `js/shared/`, root configuration, `README.md`, `CONTRIBUTING.md`, `docs/data-contract.md`, `docs/member-prompts.md` |
-| 2 | `feature/ui-design` | `css/styles.css` and any additional files under `css/` |
-| 3 | `feature/route-finder` | `js/features/route-finder.js`, `js/features/fare-calculator.js` |
-| 4 | `feature/transport-data` | `data/places.json`, `data/routes.json`, `js/features/destinations.js` |
-| 5 | `feature/phrase-guide` | `data/phrases.json`, `js/features/phrase-guide.js`, `docs/smoke-test.md` |
+| 1 | `feature/project-structure` | `index.html`, `js/app.js`, `js/shared/data.js`, `js/shared/contracts.js`, root configuration, and shared project documentation |
+| 2 | `feature/ui-design` | `css/`, `assets/`, and shared presentation helpers in `js/shared/ui.js` |
+| 3 | `feature/route-finder` | `js/features/route-finder.js`, `route-search.js`, `route-map.js`, `fare-calculator.js`, `saved-routes.js`, and `js/shared/trip-ui.js` and `preferences.js` |
+| 4 | `feature/transport-data` | `data/places.json`, `data/routes.json`, and `js/features/destinations.js` |
+| 5 | `feature/phrase-guide` | `data/phrases.json`, `js/features/phrase-guide.js`, and `docs/smoke-test.md` |
 
-Member 1 coordinates the production branch. Request changes to shared markup, styles, and contracts from the owner so multiple PRs can merge independently. Member 5 reports accessibility issues to the relevant owner and keeps the smoke test list.
+Member 1 coordinates integration and Vercel production. Member 5 tracks keyboard, screen-reader, and device issues. The appropriate file owner makes the fix. See the [member handoffs](docs/member-prompts.md).
 
-## Publish the baseline once
+## Publish the repository
 
-Member 1 creates an empty GitHub repository and runs the following from the local scaffold. Replace the example owner and repository name.
+Member 1 creates the GitHub repository and publishes the reviewed implementation from `main`. Substitute your repository URL below.
 
 ```sh
 git remote add origin https://github.com/OWNER/REPOSITORY.git
@@ -24,37 +24,38 @@ git push -u origin main
 git push origin feature/project-structure feature/ui-design feature/route-finder feature/transport-data feature/phrase-guide
 ```
 
-If `origin` is already configured, inspect it with `git remote -v` and start at the first push. Each feature branch starts from the same scaffold commit.
+Use `git remote -v` to check an existing remote. Configure your Git name and email if Git asks for an author when you commit.
 
-## Work on an assigned branch
+## Develop and review
 
-Use your assigned branch in place of `feature/ui-design`. Clone and switch branches once the baseline is published.
+Replace `feature/ui-design` with your assignment.
 
 ```sh
 git clone https://github.com/OWNER/REPOSITORY.git
 cd REPOSITORY
 git switch --track origin/feature/ui-design
-```
-
-For an existing local feature branch, use `git switch feature/ui-design`. If only `main` has been published, create the assigned branch with `git switch -c feature/ui-design origin/main`.
-
-Run the local site using the [README](README.md). Check `git status` and `git diff`, then stage only your files. The commands below stage the stylesheet and publish the branch.
-
-```sh
-git add css/styles.css
-git commit -m "Build mobile dashboard styles"
 git fetch origin
 git merge origin/main
+```
+
+Use `git switch feature/ui-design` for an existing local branch. If the assigned branch has yet to be published, create it with `git switch -c feature/ui-design origin/main`.
+
+Run the site using the [README](README.md). Review your changes, stage only the files in your scope, commit, and push. This example shows a CSS-only change.
+
+```sh
+git status --short
+git diff
+git add css/features.css
+git commit -m "Improve mobile trip controls"
 git push -u origin feature/ui-design
 ```
 
-Open a draft or review-ready PR into `main`. Include changed files, test evidence, and any open data or integration issues. A mobile screenshot helps review UI changes. Resolve conflicts with the file owner and rerun the checks after merging updates from `main`.
+Open a PR to `main` with the test results, relevant screenshots, and any evidence gaps. Retest after resolving conflicts or updating from `main`.
 
 ## Collaboration rules
 
-- Keep the versioned JSON shape, mount IDs, and exported function signatures in the [shared contract](docs/data-contract.md). Bring proposed contract changes to Member 1 before using them across branches.
-- Keep feature changes under the assigned folders. Render each feature inside its own root and keep feature-specific classes prefixed.
-- Mark every unverified route, destination, time, or fare as **Demonstration data** where it appears. Record verifiable sources and dates in the JSON. Leave unknown values empty using the contract.
-- Use relative paths and ES modules. Keep the website static and available without visitor authentication.
-- Review the primary flow at a narrow viewport and by keyboard. For data changes, confirm the JSON loads and every route place ID resolves.
-- Aim for independently reviewable PRs by **1:30 PM Philippine time** and freeze scope for the **2:00 PM** deadline.
+- Keep panel IDs, module exports, and data fields compatible with the [data contract](docs/data-contract.md). Coordinate cross-branch contract changes with Member 1 before implementation.
+- Render within the root passed to each feature. Use safe DOM methods for JSON text, native controls, descriptive labels, and visible focus. Member 2 owns shared styles and icon additions.
+- Use a relevant source with a checked date for verified claims. Review journeys, durations, and regular and discounted fares separately. Label unverified information as **Demonstration data** and set unknown amounts to `null`.
+- Serve public assets locally and keep application dependencies, account requirements, and secrets out of the browser.
+- Run the checks relevant to your change. Member 1 and Member 5 run the [release smoke checks](docs/smoke-test.md) on the Vercel production domain.
