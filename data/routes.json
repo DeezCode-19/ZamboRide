@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "routes": [
+    {
+      "id": "demo-campus-to-market",
+      "originId": "demo-campus",
+      "destinationId": "demo-market",
+      "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null },
+      "legs": [
+        {
+          "fromId": "demo-campus",
+          "toId": "demo-market",
+          "mode": "jeepney",
+          "instructions": [
+            "Example: Board at the fictional Demo Campus stop.",
+            "Example: Get off at the fictional Demo Market stop."
+          ],
+          "durationMinutes": { "min": 12, "max": 18 },
+          "fare": {
+            "regular": {
+              "amountCentavos": 1800,
+              "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
+            },
+            "student": {
+              "amountCentavos": 1400,
+              "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

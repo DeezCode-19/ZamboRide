@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "places": [
+    {
+      "id": "demo-campus",
+      "name": "Demo Campus (fictional)",
+      "category": "school",
+      "popular": false,
+      "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
+    },
+    {
+      "id": "demo-market",
+      "name": "Demo Market (fictional)",
+      "category": "market",
+      "popular": false,
+      "evidence": { "status": "demo", "sourceUrl": null, "checkedOn": null }
+    }
+  ]
+}
